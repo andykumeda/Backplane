@@ -1,0 +1,15 @@
+name: backplane-nod-replies
+services:
+  worker:
+    image: ${BACKPLANE_WORKER_IMAGE:?Use a deployed Backplane image with pg installed}
+    command: ["node", "/app/nod-replies.mjs"]
+    volumes:
+      - ./nod-replies.mjs:/app/nod-replies.mjs:ro
+    env_file: ${BACKPLANE_REPLY_ENV:-/etc/backplane/nod-replies.env}
+    network_mode: host
+    extra_hosts:
+      - "supabase-db:${BACKPLANE_PG_ADDRESS:?Supply the staging database container address}"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

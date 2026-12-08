@@ -1,0 +1,36 @@
+.bp-login {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background: #101412;
+  color: #f0f4ed;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+}
+.bp-login section {
+  width: min(100%, 360px);
+}
+.bp-login h1 {
+  font-size: 2.8rem;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  margin: 24px 0 8px;
+}
+.bp-login p {
+  color: #b1bcb2;
+}
+.bp-login a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  border-radius: 12px;
+  background: #c4f092;
+  color: #152016;
+  padding: 14px 18px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.bp-login [role="alert"] {
+  color: #f2b795;
+}

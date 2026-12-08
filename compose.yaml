@@ -1,0 +1,37 @@
+name: backplane
+services:
+  app:
+    build: .
+    image: backplane:${BACKPLANE_RELEASE:-local}
+    restart: unless-stopped
+    env_file: ${BACKPLANE_APP_ENV:-/etc/backplane/app.env}
+    ports:
+      - "127.0.0.1:${BACKPLANE_APP_PORT:-18744}:3000"
+    networks: [supabase]
+    security_opt: [no-new-privileges:true]
+  push:
+    profiles: [push]
+    build:
+      context: .
+      target: push
+    image: backplane-push:${BACKPLANE_RELEASE:-local}
+    restart: unless-stopped
+    env_file: ${BACKPLANE_PUSH_ENV:-/etc/backplane/push.env}
+    networks: [supabase]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  auth:
+    image: ${BACKPLANE_AUTH_IMAGE:-supabase/gotrue:v2.189.0}
+    restart: unless-stopped
+    env_file: ${BACKPLANE_AUTH_ENV:-/etc/backplane/auth.env}
+    ports:
+      - "127.0.0.1:${BACKPLANE_AUTH_PORT:-18745}:9999"
+    networks:
+      supabase:
+        aliases: [backplane-owner-auth]
+    security_opt: [no-new-privileges:true]
+networks:
+  supabase:
+    external: true
+    name: ${BACKPLANE_SUPABASE_NETWORK:-supabase_default}
